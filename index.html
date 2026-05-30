@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>疯狂星期四·尊享鉴定</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        body { 
+            background: #E21918; 
+            color: #fff; 
+            text-align: center; 
+            font-family: 'Microsoft YaHei', sans-serif; 
+            overflow: hidden; 
+            margin: 0;
+            padding-top: 100px;
+        }
+        h1 { font-size: 2.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .elusive-btn { 
+            position: absolute; 
+            padding: 20px 40px; 
+            font-size: 20px; 
+            cursor: pointer; 
+            background: #ffcc00; 
+            border: none; 
+            border-radius: 50px; 
+            font-weight: bold;
+            transition: all 0.1s ease; 
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <h1>疯狂星期四·尊享会员认证</h1>
+        <p>系统检测到您的手机型号：{{ userAgent }}</p>
+        <p>检测到您的“疯狂”指数偏高，请点击下方领取福利：</p>
+        
+        <button 
+            class="elusive-btn" 
+            :style="{ left: x + 'px', top: y + 'px' }" 
+            @mouseover="move"
+            @click="trigger"
+        >
+            点击领取50元礼包
+        </button>
+    </div>
+
+    <script>
+        const { createApp, ref } = Vue;
+        createApp({
+            setup() {
+                const x = ref(window.innerWidth / 2 - 100);
+                const y = ref(400);
+                const userAgent = navigator.userAgent;
+
+                const move = () => {
+                    x.value = Math.random() * (window.innerWidth - 200);
+                    y.value = Math.random() * (window.innerHeight - 100);
+                };
+
+                const trigger = () => {
+                    alert("检测到你试图点击！你果然是个疯狂星期四爱好者！");
+                    window.location.href = "https://www.baidu.com"; // 这里可以换成你想跳转的页面
+                };
+
+                return { x, y, move, trigger, userAgent };
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
